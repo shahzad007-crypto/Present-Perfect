@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GE 3 - Present Perfect Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f8fafc; font-family: 'Segoe UI', sans-serif; }
+        .card { background: white; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .input-underline { 
+            border-bottom: 2px solid #cbd5e1; 
+            outline: none; 
+            transition: all 0.3s; 
+            background: transparent; 
+            text-align: center;
+        }
+        .input-underline:focus { border-color: #0ea5e9; background-color: #f0f9ff; }
+        
+        /* Red Bold 40PX Score Circle */
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border: 8px solid #dc2626;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: #dc2626;
+            font-weight: bold;
+            font-size: 40px;
+            text-align: center;
+            line-height: 1.1;
+            flex-direction: column;
+            background: white;
+        }
+        
+        .correct-input { border-color: #10b981 !important; color: #059669; font-weight: bold; }
+        .wrong-input { border-color: #ef4444 !important; color: #dc2626; font-weight: bold; }
+        @media print { .no-print { display: none; } }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-6">
+            <h1 class="text-4xl font-black text-slate-800 uppercase tracking-tight">Present Perfect Worksheet</h1>
+            <p class="text-sky-600 font-bold mt-2">Omani Foundation Program | Level GE 3</p>
+            <div class="mt-6 flex flex-wrap justify-center gap-4 no-print">
+                <input type="text" id="student-name" placeholder="Student Name" class="border rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-sky-400">
+                <input type="text" id="student-id" placeholder="ID Number" class="border rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-sky-400">
+            </div>
+        </header>
+
+        <!-- TOP SCORE AREA (Hidden until submission) -->
+        <div id="top-result-area" class="hidden mb-10 text-center animate-in fade-in duration-500">
+            <div class="score-circle">
+                <span class="text-xs uppercase text-slate-500 font-normal">Score</span>
+                <span id="top-score-text">0 / 0</span>
+            </div>
+            <button onclick="resetWorksheet()" class="mt-2 text-sky-600 font-bold hover:underline text-sm no-print">
+                Clear All Answers
+            </button>
+        </div>
+
+        <!-- Part 1: Fill in the Blanks -->
+        <section class="card p-8 mb-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-l-8 border-sky-500 pl-4">Part 1: Negative & Interrogative (10 Items)</h2>
+            <p class="text-slate-500 mb-6 italic">Complete the sentences using the correct Present Perfect form (have/has + V3).</p>
+            
+            <div class="space-y-6 text-lg">
+                <div class="flex flex-wrap items-center gap-2">
+                    1. Ahmed <input type="text" data-ans="has not finished|hasn't finished" class="input-underline w-48 q-input" placeholder="(not / finish)"> his homework yet.
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    2. We <input type="text" data-ans="have not visited|haven't visited" class="input-underline w-48 q-input" placeholder="(not / visit)"> Salalah this year.
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    3. The students <input type="text" data-ans="have not seen|haven't seen" class="input-underline w-48 q-input" placeholder="(not / see)"> the new library.
+                </div>
+
+                <p class="font-bold text-sky-700 mt-4 border-t pt-4">Complete the WH-Questions:</p>
+                <div class="flex flex-wrap items-center gap-2">
+                    4. Where <input type="text" data-ans="have" class="input-underline w-20 q-input" placeholder="aux"> you <input type="text" data-ans="been" class="input-underline w-24 q-input" placeholder="be"> all morning?
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    5. What <input type="text" data-ans="has" class="input-underline w-20 q-input" placeholder="aux"> Fatima <input type="text" data-ans="bought" class="input-underline w-24 q-input" placeholder="buy"> from the mall?
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    6. Why <input type="text" data-ans="have" class="input-underline w-20 q-input" placeholder="aux"> they <input type="text" data-ans="left" class="input-underline w-24 q-input" placeholder="leave"> the meeting early?
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    7. How long <input type="text" data-ans="has" class="input-underline w-20 q-input" placeholder="aux"> Ali <input type="text" data-ans="worked" class="input-underline w-24 q-input" placeholder="work"> in Muscat?
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    8. Which car <input type="text" data-ans="have" class="input-underline w-20 q-input" placeholder="aux"> your brothers <input type="text" data-ans="chosen" class="input-underline w-24 q-input" placeholder="choose">?
+                </div>
+
+                <p class="font-bold text-sky-700 mt-4 border-t pt-4">Yes/No Questions:</p>
+                <div class="flex flex-wrap items-center gap-2">
+                    9. <input type="text" data-ans="Have" class="input-underline w-24 q-input" placeholder="?"> you ever <input type="text" data-ans="eaten" class="input-underline w-24 q-input" placeholder="eat"> Omani Halwa?
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    10. <input type="text" data-ans="Has" class="input-underline w-24 q-input" placeholder="?"> the teacher <input type="text" data-ans="given" class="input-underline w-24 q-input" placeholder="give"> us the results?
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 2: Multiple Choice -->
+        <section class="card p-8 mb-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-l-8 border-sky-500 pl-4">Part 2: Multiple Choice</h2>
+            <div class="space-y-8">
+                <div>
+                    <p class="font-semibold mb-3">11. I ______ my keys. I can't find them anywhere.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2 MCQ-GROUP">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-sky-50"><input type="radio" name="q11" value="a"> has lost</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-sky-50"><input type="radio" name="q11" value="b" data-correct="true"> have lost</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-sky-50"><input type="radio" name="q11" value="c"> lost</label>
+                    </div>
+                </div>
+                <div>
+                    <p class="font-semibold mb-3">12. ______ she already spoken to the manager?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2 MCQ-GROUP">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-sky-50"><input type="radio" name="q12" value="a" data-correct="true"> Has</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-sky-50"><input type="radio" name="q12" value="b"> Have</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-sky-50"><input type="radio" name="q12" value="c"> Is</label>
+                    </div>
+                </div>
+                <div>
+                    <p class="font-semibold mb-3">13. My parents ______ never been abroad.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2 MCQ-GROUP">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-sky-50"><input type="radio" name="q13" value="a"> hasn't</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-sky-50"><input type="radio" name="q13" value="b" data-correct="true"> have</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-sky-50"><input type="radio" name="q13" value="c"> are</label>
+                    </div>
+                </div>
+                <div>
+                    <p class="font-semibold mb-3">14. Which is correct?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2 MCQ-GROUP">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-sky-50"><input type="radio" name="q14" value="a" data-correct="true"> Where have you been?</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-sky-50"><input type="radio" name="q14" value="b"> Where you have been?</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-sky-50"><input type="radio" name="q14" value="c"> Where has you been?</label>
+                    </div>
+                </div>
+                <div>
+                    <p class="font-semibold mb-3">15. They haven't ______ the movie yet.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2 MCQ-GROUP">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-sky-50"><input type="radio" name="q15" value="a"> saw</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-sky-50"><input type="radio" name="q15" value="b" data-correct="true"> seen</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-sky-50"><input type="radio" name="q15" value="c"> see</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 3: True / False -->
+        <section class="card p-8 mb-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-l-8 border-sky-500 pl-4">Part 3: True or False</h2>
+            <div class="space-y-4">
+                <div class="flex items-center justify-between p-4 border rounded-xl hover:bg-slate-50">
+                    <span>16. "He have visited Sur" is correct.</span>
+                    <select data-ans="false" class="border rounded px-2 py-1 outline-none tf-select">
+                        <option value="">Choose</option>
+                        <option value="true">True</option>
+                        <option value="false">False</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between p-4 border rounded-xl hover:bg-slate-50">
+                    <span>17. The past participle of "write" is "written".</span>
+                    <select data-ans="true" class="border rounded px-2 py-1 outline-none tf-select">
+                        <option value="">Choose</option>
+                        <option value="true">True</option>
+                        <option value="false">False</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between p-4 border rounded-xl hover:bg-slate-50">
+                    <span>18. "We haven't eat dinner yet" is correct.</span>
+                    <select data-ans="false" class="border rounded px-2 py-1 outline-none tf-select">
+                        <option value="">Choose</option>
+                        <option value="true">True</option>
+                        <option value="false">False</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between p-4 border rounded-xl hover:bg-slate-50">
+                    <span>19. For questions, we use "Have/Has" before the subject.</span>
+                    <select data-ans="true" class="border rounded px-2 py-1 outline-none tf-select">
+                        <option value="">Choose</option>
+                        <option value="true">True</option>
+                        <option value="false">False</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between p-4 border rounded-xl hover:bg-slate-50">
+                    <span>20. "Has Ali finished his work?" is a correct question.</span>
+                    <select data-ans="true" class="border rounded px-2 py-1 outline-none tf-select">
+                        <option value="">Choose</option>
+                        <option value="true">True</option>
+                        <option value="false">False</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Submission Button -->
+        <div class="text-center pb-20 no-print">
+            <button id="submit-btn" onclick="calculateFinalScore()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-4 px-12 rounded-full shadow-lg transition transform active:scale-95">
+                SUBMIT AND CHECK SCORE
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        function calculateFinalScore() {
+            let score = 0;
+            let totalItems = 0;
+
+            // 1. Fill in the blanks
+            const blanks = document.querySelectorAll('.q-input');
+            blanks.forEach(input => {
+                totalItems++;
+                const userVal = input.value.trim().toLowerCase().replace(/'/g, "’");
+                const correctOptions = input.getAttribute('data-ans').toLowerCase().split('|');
+                
+                let isCorrect = false;
+                correctOptions.forEach(opt => {
+                    if (userVal === opt.trim().replace(/'/g, "’")) isCorrect = true;
+                });
+
+                input.classList.remove('correct-input', 'wrong-input');
+                if (isCorrect) {
+                    score++;
+                    input.classList.add('correct-input');
+                } else {
+                    input.classList.add('wrong-input');
+                }
+            });
+
+            // 2. Multiple Choice (Questions 11-15)
+            const mcNames = ['q11', 'q12', 'q13', 'q14', 'q15'];
+            mcNames.forEach(name => {
+                totalItems++;
+                const selected = document.querySelector(`input[name="${name}"]:checked`);
+                const allLabels = document.querySelectorAll(`input[name="${name}"]`);
+                
+                // Reset labels
+                allLabels.forEach(rb => {
+                    rb.parentElement.classList.remove('border-green-500', 'bg-green-50', 'border-red-500', 'bg-red-50', 'font-bold');
+                });
+
+                if (selected && selected.hasAttribute('data-correct')) {
+                    score++;
+                    selected.parentElement.classList.add('border-green-500', 'bg-green-50', 'font-bold');
+                } else {
+                    if (selected) selected.parentElement.classList.add('border-red-500', 'bg-red-50');
+                    // Show correct one silently
+                    document.querySelector(`input[name="${name}"][data-correct="true"]`).parentElement.classList.add('border-green-500', 'bg-green-50');
+                }
+            });
+
+            // 3. True/False
+            const selects = document.querySelectorAll('.tf-select');
+            selects.forEach(sel => {
+                totalItems++;
+                sel.classList.remove('bg-green-100', 'border-green-500', 'bg-red-100', 'border-red-500');
+                if (sel.value === sel.getAttribute('data-ans')) {
+                    score++;
+                    sel.classList.add('bg-green-100', 'border-green-500');
+                } else {
+                    sel.classList.add('bg-red-100', 'border-red-500');
+                }
+            });
+
+            // Update Top Results
+            document.getElementById('top-score-text').innerText = `${score} / ${totalItems}`;
+            document.getElementById('top-result-area').classList.remove('hidden');
+            
+            // Scroll to top to see score
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetWorksheet() {
+            // Enable and clear all
+            document.querySelectorAll('input, select').forEach(el => {
+                el.classList.remove('correct-input', 'wrong-input', 'bg-green-100', 'bg-red-100', 'border-green-500', 'border-red-500', 'bg-green-50', 'bg-red-50', 'font-bold');
+                if (el.type === 'radio') el.checked = false;
+                if (el.tagName === 'SELECT') el.value = "";
+                if (el.type === 'text' && !['student-name', 'student-id'].includes(el.id)) el.value = "";
+                
+                if (el.type === 'radio') {
+                    el.parentElement.classList.remove('border-green-500', 'bg-green-50', 'border-red-500', 'bg-red-50', 'font-bold');
+                }
+            });
+            
+            document.getElementById('top-result-area').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
